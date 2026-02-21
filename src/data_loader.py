@@ -1,34 +1,31 @@
+"""
+Data loading module for ML Security Analysis project
+Handles CSV file loading and basic validation
+"""
+
+import os
 import pandas as pd
 
-def load_data(path="data/support_tickets_clean.csv"):
+
+def load_data(filepath):
     """
-    Loads and validates the customer support ticket dataset.
+    Load dataset from CSV file with validation
     """
-    df = pd.read_csv(path, encoding="latin1")
+    if not os.path.exists(filepath):
+        raise FileNotFoundError(f"Dataset not found: {filepath}")
 
-    # Required structure checks
-    required_columns = {"text", "category"}
-    if not required_columns.issubset(df.columns):
-        raise ValueError(f"Dataset must contain columns: {required_columns}")
+    df = pd.read_csv(filepath)
 
-    # Basic cleaning
-    df = df.dropna(subset=["text", "category"])
-    df["category"] = df["category"].str.strip().str.lower()
+    # Validate required columns
+    required_columns = [
+        'Sector', 'CEO_Gender', 'Size', 'Security_Invest',
+        'Security_Breach_Att', 'Succ_Sec_Breaches', 'Sec_Rating',
+        'CEO_Sec_Exp', 'LOT_in_Business', 'Stock_Market'
+    ]
 
-    # Category validation
-    expected_categories = {"billing", "network", "device", "contract", "other"}
-    actual_categories = set(df["category"].unique())
+    missing_cols = [col for col in required_columns if col not in df.columns]
+    if missing_cols:
+        raise ValueError(f"Missing required columns: {missing_cols}")
 
-    if actual_categories != expected_categories:
-        raise ValueError(
-            f"Incorrect categories detected. "
-            f"Expected: {expected_categories}, got: {actual_categories}"
-        )
-
-    # Dataset size validation
-    expected_size = 400
-    if len(df) != expected_size:
-        raise ValueError(
-            f"Expected {expected_size} records, got {len(df)}"
-        )
+    print(f"✓ Loaded {len(df)} records from {filepath}")
     return df

@@ -1,0 +1,11 @@
+Algorithm_ID,Algorithm_Name,Type,Metric,Value,RMSE,Question
+41,Simple Linear Regression,Regression,R²,-0.20460868397500054,38.71055640737604,How does business longevity affect security investments?
+42,Multiple Linear Regression,Regression,R²,-0.5086637264523148,43.321415963931706,Which factors jointly influence security investments?
+43,Simple Logistic Regression,Classification,Accuracy,0.7222222222222222,,Can security investment level predict stock market entry?
+44,Multiple Logistic Regression,Classification,Accuracy,0.6111111111111112,,Which factors jointly determine stock market entry decision?
+45-48 (k=1),kNN (k=1),Classification,Accuracy,0.7222222222222222,,How do companies with similar characteristics decide on stock market entry?
+45-48 (k=5),kNN (k=5),Classification,Accuracy,0.6111111111111112,,How do companies with similar characteristics decide on stock market entry?
+45-48 (k=10),kNN (k=10),Classification,Accuracy,0.6111111111111112,,How do companies with similar characteristics decide on stock market entry?
+45-48 (k=15),kNN (k=15),Classification,Accuracy,0.7777777777777778,,How do companies with similar characteristics decide on stock market entry?
+49,Decision Tree,Classification,Accuracy,0.6666666666666666,,What rules determine stock market entry decisions?
+50,Random Forest,Classification,Accuracy,0.7777777777777778,,How does an ensemble of trees improve stock market entry prediction?

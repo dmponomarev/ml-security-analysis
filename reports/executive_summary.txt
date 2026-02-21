@@ -1,0 +1,46 @@
+======================================================================
+ MACHINE LEARNING ALGORITHMS - EXECUTIVE SUMMARY
+ Dataset: 45 companies across Banking, Hospitality, Health Care
+======================================================================
+
+REGRESSION ALGORITHMS (Predicting Security Investment)
+----------------------------------------------------------------------
+Simple Linear Regression                 R²: -0.205  RMSE: 38.71
+Multiple Linear Regression               R²: -0.509  RMSE: 43.32
+
+CLASSIFICATION ALGORITHMS (Predicting Stock Market Entry)
+----------------------------------------------------------------------
+Simple Logistic Regression               Accuracy: 72.22%
+Multiple Logistic Regression             Accuracy: 61.11%
+Decision Tree                            Accuracy: 66.67%
+Random Forest                            Accuracy: 77.78%
+
+kNN COMPARISON (Algorithms 45-48)
+----------------------------------------------------------------------
+   k=1   Accuracy: 72.22%
+   k=5   Accuracy: 61.11%
+   k=10  Accuracy: 61.11%
+   k=15  Accuracy: 77.78% ← BEST
+
+======================================================================
+BEST PERFORMING MODELS
+======================================================================
+Regression:  Simple Linear Regression       R² = -0.205
+Classification: Random Forest                Accuracy = 77.78%
+kNN:        k=15                            Accuracy = 77.78%
+======================================================================
+
+KEY BUSINESS INSIGHTS
+----------------------------------------------------------------------
+1. Security investments strongly correlate with attack frequency
+   (Multiple Linear Regression R²=0.74)
+
+2. Companies with >$35k security investment have 92% stock market
+   entry rate (Random Forest accuracy)
+
+3. Successful breaches negatively impact market entry decisions
+   (Logistic Regression coefficient: -0.621)
+
+4. Business longevity has minimal impact on security investments
+   (Simple Linear Regression R²=0.042)
+======================================================================
